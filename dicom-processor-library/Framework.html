@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DICOM处理框架架构图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f5ff 0%, #e6f0ff 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a73e8;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #5f6368;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .architecture {
+            width: 100%;
+            height: 600px;
+            background: #f8fafd;
+            border-radius: 12px;
+            border: 1px solid #e1e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .color-box {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #5f6368;
+            font-size: 0.95rem;
+            border-top: 1px solid #eef2f7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>DICOM处理框架架构</h1>
+            <p class="subtitle"></p>
+        </header>
+
+        <div class="architecture">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="100%" height="100%">
+                <!-- 背景 -->
+                <rect width="100%" height="100%" fill="#f8fafd" />
+
+                <!-- 输入层 -->
+                <g transform="translate(100, 80)">
+                    <rect x="0" y="0" width="700" height="80" rx="8" fill="#e8f0fe" stroke="#1a73e8"
+                        stroke-width="1.5" />
+                    <text x="350" y="30" font-family="Segoe UI" font-size="18" font-weight="600" fill="#1a73e8"
+                        text-anchor="middle">输入层 (Input Layer)</text>
+
+                    <!-- DICOM文件 -->
+                    <rect x="50" y="45" width="180" height="30" rx="4" fill="white" stroke="#4285f4"
+                        stroke-width="1.2" />
+                    <text x="140" y="65" font-family="Segoe UI" font-size="14" fill="#4285f4" text-anchor="middle">DICOM
+                        文件</text>
+
+                    <!-- 内存数据 -->
+                    <rect x="260" y="45" width="180" height="30" rx="4" fill="white" stroke="#4285f4"
+                        stroke-width="1.2" />
+                    <text x="350" y="65" font-family="Segoe UI" font-size="14" fill="#4285f4"
+                        text-anchor="middle">内存数据</text>
+
+                    <!-- DICOM Loader -->
+                    <rect x="470" y="45" width="180" height="30" rx="4" fill="white" stroke="#1a73e8"
+                        stroke-width="1.2" />
+                    <text x="560" y="65" font-family="Segoe UI" font-size="14" fill="#1a73e8" text-anchor="middle"
+                        font-weight="600">DICOM Loader</text>
+                </g>
+
+                <!-- 核心处理层 -->
+                <g transform="translate(100, 180)">
+                    <rect x="0" y="0" width="700" height="220" rx="8" fill="#e6f4ea" stroke="#34a853"
+                        stroke-width="1.5" />
+                    <text x="350" y="30" font-family="Segoe UI" font-size="18" font-weight="600" fill="#34a853"
+                        text-anchor="middle">核心处理层 (Core Processing Layer)</text>
+
+                    <!-- DICOM Parser -->
+                    <rect x="50" y="50" width="180" height="150" rx="6" fill="white" stroke="#34a853"
+                        stroke-width="1.2" />
+                    <text x="140" y="75" font-family="Segoe UI" font-size="16" fill="#34a853" text-anchor="middle"
+                        font-weight="600">DICOM Parser</text>
+                    <g font-family="Segoe UI" font-size="13" fill="#5f6368">
+                        <text x="140" y="105" text-anchor="middle">parse_dataset()</text>
+                        <text x="140" y="130" text-anchor="middle">extract_metadata()</text>
+                        <text x="140" y="155" text-anchor="middle">decode_pixel_data()</text>
+                    </g>
+
+                    <!-- Image Processor -->
+                    <rect x="260" y="50" width="180" height="150" rx="6" fill="white" stroke="#34a853"
+                        stroke-width="1.2" />
+                    <text x="350" y="75" font-family="Segoe UI" font-size="16" fill="#34a853" text-anchor="middle"
+                        font-weight="600">Image Processor</text>
+                    <g font-family="Segoe UI" font-size="13" fill="#5f6368">
+                        <text x="350" y="105" text-anchor="middle">apply_window_level()</text>
+                        <text x="350" y="130" text-anchor="middle">rescale_slope()</text>
+                        <text x="350" y="155" text-anchor="middle">image_registration()</text>
+                    </g>
+
+                    <!-- DICOM Viewer -->
+                    <rect x="470" y="50" width="180" height="150" rx="6" fill="white" stroke="#34a853"
+                        stroke-width="1.2" />
+                    <text x="560" y="75" font-family="Segoe UI" font-size="16" fill="#34a853" text-anchor="middle"
+                        font-weight="600">DICOM Viewer</text>
+                    <g font-family="Segoe UI" font-size="13" fill="#5f6368">
+                        <text x="560" y="105" text-anchor="middle">2D/3D可视化</text>
+                        <text x="560" y="130" text-anchor="middle">多平面重建</text>
+                        <text x="560" y="155" text-anchor="middle">体积渲染</text>
+                    </g>
+                </g>
+
+                <!-- 输出层 -->
+                <g transform="translate(100, 420)">
+                    <rect x="0" y="0" width="700" height="80" rx="8" fill="#fce8e6" stroke="#ea4335"
+                        stroke-width="1.5" />
+                    <text x="350" y="30" font-family="Segoe UI" font-size="18" font-weight="600" fill="#ea4335"
+                        text-anchor="middle">输出层 (Output Layer)</text>
+
+                    <!-- BMP图像文件 -->
+                    <rect x="150" y="45" width="180" height="30" rx="4" fill="white" stroke="#ea4335"
+                        stroke-width="1.2" />
+                    <text x="240" y="65" font-family="Segoe UI" font-size="14" fill="#ea4335" text-anchor="middle">BMP
+                        图像文件</text>
+
+                    <!-- 图像显示 -->
+                    <rect x="370" y="45" width="180" height="30" rx="4" fill="white" stroke="#ea4335"
+                        stroke-width="1.2" />
+                    <text x="460" y="65" font-family="Segoe UI" font-size="14" fill="#ea4335"
+                        text-anchor="middle">图像显示</text>
+                </g>
+
+                <!-- 支持层 -->
+                <g transform="translate(100, 520)">
+                    <rect x="0" y="0" width="330" height="60" rx="8" fill="#fef7e0" stroke="#fbbc05"
+                        stroke-width="1.5" />
+                    <text x="165" y="25" font-family="Segoe UI" font-size="16" font-weight="600" fill="#fbbc05"
+                        text-anchor="middle">支持层 (Support Layer)</text>
+
+                    <!-- DICOM Types -->
+                    <rect x="20" y="30" width="140" height="25" rx="4" fill="white" stroke="#fbbc05"
+                        stroke-width="1.2" />
+                    <text x="90" y="47" font-family="Segoe UI" font-size="13" fill="#fbbc05" text-anchor="middle">DICOM
+                        Types</text>
+
+                    <!-- Error Handling -->
+                    <rect x="170" y="30" width="140" height="25" rx="4" fill="white" stroke="#fbbc05"
+                        stroke-width="1.2" />
+                    <text x="240" y="47" font-family="Segoe UI" font-size="13" fill="#fbbc05" text-anchor="middle">Error
+                        Handling</text>
+                </g>
+
+                <!-- 应用层 -->
+                <g transform="translate(470, 520)">
+                    <rect x="0" y="0" width="330" height="60" rx="8" fill="#f3e8fd" stroke="#9c27b0"
+                        stroke-width="1.5" />
+                    <text x="165" y="25" font-family="Segoe UI" font-size="16" font-weight="600" fill="#9c27b0"
+                        text-anchor="middle">应用层 (Application Layer)</text>
+
+                    <!-- dicom_demo -->
+                    <rect x="95" y="30" width="140" height="25" rx="4" fill="white" stroke="#9c27b0"
+                        stroke-width="1.2" />
+                    <text x="165" y="47" font-family="Segoe UI" font-size="13" fill="#9c27b0"
+                        text-anchor="middle">dicom_demo</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box" style="background: #e8f0fe; border: 1px solid #1a73e8;"></div>
+                <div>输入层</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #e6f4ea; border: 1px solid #34a853;"></div>
+                <div>核心处理层</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #fce8e6; border: 1px solid #ea4335;"></div>
+                <div>输出层</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #fef7e0; border: 1px solid #fbbc05;"></div>
+                <div>支持层</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #f3e8fd; border: 1px solid #9c27b0;"></div>
+                <div>应用层</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p></p>
+            <p></p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libdicom_processor.a CMakeFiles/dicom_processor.dir/src/dicom_loader.cpp.o CMakeFiles/dicom_processor.dir/src/dicom_parser.cpp.o CMakeFiles/dicom_processor.dir/src/image_processor.cpp.o CMakeFiles/dicom_processor.dir/src/dicom_viewer.cpp.o
+/usr/bin/ranlib libdicom_processor.a
